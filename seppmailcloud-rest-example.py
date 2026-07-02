@@ -23,7 +23,7 @@ This example has two main parts:
 
 1. class SEPPmailCloud has a login and a generic api request function. With the
 login, a token is stored internally which is then used for the generic requests
-with a "Authorization" header.
+with an "Authorization" header.
 
 2. Call of the api_request function to get "salesorder" data (ie, the invoices)
 of the previous month (hardcoded as '2023-1-1'). Alternatively, you may use the
@@ -139,7 +139,7 @@ if sc.login():
     # The "version" endpoint may be useful for debugging purpses
     #print(sc.api_request('version', params=None, retry=1, type='GET'))
 
-    # Get the invoice of a partiuclar month, for all tenants
+    # Get the invoice for a particular month, for all tenants
     output = sc.api_request('salesorders?date_start=2023-01-01', params=None, retry=1, type='GET')
 
     # Format as JSON; in this example, we just dump it to STDOUT
