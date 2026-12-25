@@ -64,10 +64,9 @@ class SEPPmailCloud:
         real_url = api_url + url
 
         if type == 'GET':
-            params = None
-            r = requests.get(real_url, headers=headers, verify=True)
+            r = requests.get(real_url, headers=headers, params=params, timeout=30, verify=True)
         elif type == 'POST':
-            r = requests.post(real_url, headers=headers, data=params, verify=True)
+            r = requests.post(real_url, headers=headers, data=params, timeout=30, verify=True)
         else:
             print('Only GET/POST supported in this example.')
             return None
@@ -140,11 +139,14 @@ if sc.login():
     #print(sc.api_request('version', params=None, retry=1, type='GET'))
 
     # Get the invoice for a particular month, for all tenants
-    output = sc.api_request('salesorders?date_start=2023-01-01', params=None, retry=1, type='GET')
+    output = sc.api_request('salesorders', params={'date_start': '2023-01-01'}, retry=1, type='GET')
 
     # Format as JSON; in this example, we just dump it to STDOUT
-    j = json.loads(output)
-    print(j)
+    if output is not None:
+        j = json.loads(output)
+        print(j)
+    else:
+        print('Request returned no data')
 else:
     print('Login failed')
 
